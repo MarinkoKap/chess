@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chess Board</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 100vw; height: 100vh; overflow: hidden;
+    background-size: 12.5% 12.5%;
+    background-image:
+      linear-gradient(45deg, #b58863 25%, transparent 25%, transparent 75%, #b58863 75%),
+      linear-gradient(45deg, #b58863 25%, transparent 25%, transparent 75%, #b58863 75%),
+      linear-gradient(45deg, #f0d9b5 25%, transparent 25%, transparent 75%, #f0d9b5 75%),
+      linear-gradient(45deg, #f0d9b5 25%, transparent 25%, transparent 75%, #f0d9b5 75%);
+    background-position: 0 0, 6.25% 6.25%, 6.25% 0, 0 6.25%;
+  }
+  .piece {
+    position: absolute;
+    font-size: 48px;
+    transition: left 1.5s ease-in-out, top 1.5s ease-in-out;
+    cursor: default;
+    user-select: none;
+    text-shadow: 0 0 4px rgba(0,0,0,0.4);
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+<script>
+const pieces = '♙♘♗♖♕♔♚♛♜♝♞♟'.split('');
+const els = [];
+const cellW = () => window.innerWidth / 8;
+const cellH = () => window.innerHeight / 8;
+
+pieces.forEach(ch => {
+  const el = document.createElement('div');
+  el.className = 'piece';
+  el.textContent = ch;
+  document.body.appendChild(el);
+  const col = Math.floor(Math.random() * 8);
+  const row = Math.floor(Math.random() * 8);
+  el.style.left = col * cellW() + (cellW() - 48) / 2 + 'px';
+  el.style.top  = row * cellH() + (cellH() - 48) / 2 + 'px';
+  els.push(el);
+});
+
+function moveAll() {
+  els.forEach(el => {
+    const col = Math.floor(Math.random() * 8);
+    const row = Math.floor(Math.random() * 8);
+    el.style.left = col * cellW() + (cellW() - 48) / 2 + 'px';
+    el.style.top  = row * cellH() + (cellH() - 48) / 2 + 'px';
+  });
+}
+
+setInterval(moveAll, 2000);
+</script>
+</body>
+</html>
